@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Calming Space</title>
+    <style>
+        /* CSS Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #f7f5f0;
+            --text-main: #2c302e;
+            --text-muted: #6b706c;
+            --accent: #8f9789;
+            --card-bg: #ffffff;
+            --font-serif: 'Georgia', serif;
+            --font-sans: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        /* Navigation Header */
+        header {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            margin-left: 30px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 40px auto 80px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+            max-width: 480px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content p {
+                margin: 0 auto 32px auto;
+            }
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--text-main);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: transform 0.2s ease, opacity 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+        }
+
+        /* Gallery Grid Section */
+        .gallery-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 24px;
+        }
+
+        .card-content h3 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .card-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+                /* Form Section Styles */
+        .form-section {
+            max-width: 1200px;
+            margin: 100px auto 40px auto;
+            padding: 0 20px;
+        }
+
+        .form-container {
+            background: var(--card-bg);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 48px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            text-align: center;
+        }
+
+        .form-container h2 {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .form-container p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .input-group input, 
+        .input-group select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e0dbd1;
+            border-radius: 4px;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: var(--accent);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--text-main);
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 14px;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: opacity 0.3s ease, transform 0.2s ease;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">solace.</div>
+        <nav>
+            <a href="#">Journal</a>
+            <a href="#">Spaces</a>
+            <a href="#">About</a>
+    <a href="login.html">Login</a> <!-- Updated to link directly to your new login page -->
+        </nav>
+    </header>
+
+    <!-- Main Hero Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Pause, breathe, and restore your focus.</h1>
+            <p>Welcome to a quiet digital corner designed to slow down the pace of your day through minimalist layout patterns and peaceful scenery.</p>
+            <a href="#" class="cta-btn">Begin Exploring</a>
+        </div>
+        <div class="hero-image-wrapper">
+            <!-- Calming misty mountain/lake picture -->
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgOUzVzY4QVANhlOCJFdZKaNlZPB2kXIJ4Q8Zz394bXRk73BVyOfBCPC0-&s=10" alt="Serene misty lake at dawn">
+        </div>
+    </section>
+
+    <!-- Curated Visual Gallery -->
+    <section class="gallery-section">
+        <h2 class="section-title">Visual Sanctuaries</h2>
+        <div class="grid">
+            
+            <!-- Card 1: Foggy Nature -->
+            <div class="card">
+                <img src="https://media.istockphoto.com/id/1432690812/photo/old-wooden-dock-at-the-lake-sunset-shot.jpg?s=612x612&w=0&k=20&c=A9cpzCCO_nN2B0pCpcOGBBzr9WXooLCEOzNB4IE-KNM=" alt="Foggy lush green forest boardwalk">
+                <div class="card-content">
+                    <h3>Organic Rhythms</h3>
+                    <p>Immerse your senses in quiet woodland trails shrouded by light morning fog.</p>
+                </div>
+            </div>
+
+            <!-- Card 2: Minimalist Living Space -->
+            <div class="card">
+                <img src="https://f4.bcbits.com/img/a3720422004_16.jpg" alt="Minimal clean sunlit room interior">
+                <div class="card-content">
+                    <h3>Quiet Luxury</h3>
+                    <p>Celebrating warm neutral tones, intentional lines, and soft architectural shadows.</p>
+                </div>
+            </div>
+
+            <!-- Card 3: Peaceful Oceanside -->
+            <div class="card">
+                <img src="https://thumbs.dreamstime.com/b/tranquil-relaxing-calm-nature-sea-sky-background-concept-endless-horizon-banner-view-open-ocean-water-sunset-infinity-107141724.jpg" alt="Calm breaking ocean waves on a soft sand beach">
+                <div class="card-content">
+                    <h3>Gentle Tides</h3>
+                    <p>Soothing coastal horizons offering endless blue spaces for mind clarity.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- Calming Form Section -->
+    <section class="form-section">
+        <div class="form-container">
+            <h2>Join the Quiet Community</h2>
+            <p>Subscribe to receive quiet reflections, minimalist design tips, and serene imagery directly in your inbox once a week.</p>
+            
+            <form action="#" method="POST">
+                <div class="input-group">
+                    <label for="user-name">Your Name</label>
+                    <input type="text" id="user-name" name="name" placeholder="Your Name" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="user-email">Email Address</label>
+                    <input type="email" id="user-email" name="email" placeholder="name@example.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="user-intention">What brings you here today?</label>
+                    <select id="user-intention" name="intention">
+                        <option value="inspiration">Seeking visual inspiration</option>
+                        <option value="mindfulness">Practicing digital mindfulness</option>
+                        <option value="design">Designing clean interfaces</option>
+                    </select>
+                </div>
+                
+                <button type="submit" value="login" class="submit-btn">Step Inside</button>
+            </form>
+        </div>
+    </section>
+
+</body>
+</html>
