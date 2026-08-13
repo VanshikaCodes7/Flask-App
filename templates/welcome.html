@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Solace</title>
+    <style>
+        /* CSS Reset & Shared Theme Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #f7f5f0;
+            --text-main: #2c302e;
+            --text-muted: #6b706c;
+            --accent: #8f9789;
+            --card-bg: #ffffff;
+            --font-serif: 'Georgia', serif;
+            --font-sans: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 8%;
+            background-color: transparent;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text-main);
+        }
+
+        .logout-btn {
+            border: 1px solid #e0dbd1;
+            padding: 8px 18px;
+            border-radius: 4px;
+            background-color: transparent;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: var(--text-main);
+            color: #ffffff;
+            border-color: var(--text-main);
+        }
+
+        /* Main Welcome Container */
+        .main-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+            width: 100%;
+            flex-grow: 1;
+        }
+
+        /* Hero Header */
+        .welcome-header {
+            margin-bottom: 48px;
+        }
+
+        .welcome-header h1 {
+            font-family: var(--font-serif);
+            font-size: 2.6rem;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .welcome-header h1 span {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .welcome-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Grid Cards Area */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(224, 219, 209, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+        }
+
+        .card-tag {
+            font-size: 0.75rem;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .card h2 {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 24px;
+        }
+
+        .card-action {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s ease;
+        }
+
+        .card-action:hover {
+            color: var(--accent);
+        }
+
+        /* Ambient Quote Banner */
+        .quote-banner {
+            background-color: #efece6;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .quote-banner p {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-style: italic;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .quote-banner span {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Minimal Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            border-top: 1px solid #e0dbd1;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 20px 5%;
+            }
+            .welcome-header h1 {
+                font-size: 2.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">solace.</a>
+        <div class="nav-right">
+            <a href="#" class="nav-link">Journal</a>
+            <a href="#" class="nav-link">Settings</a>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Log Out</a>
+        </div>
+    </nav>
+
+    <main class="main-container">
+
+        <header class="welcome-header">
+            <h1>Welcome back, <span>{{ name }}</span>.</h1>
+            <p>Your sanctuary is quiet and ready for you today.</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <div>
+                    <span class="card-tag">Daily Practice</span>
+                    <h2>Today's Journal</h2>
+                    <p>Reflect on your thoughts, goals, and quiet moments in your private space.</p>
+                </div>
+                <a href="#" class="card-action">Open Journal &rarr;</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <span class="card-tag">Focus</span>
+                    <h2>Mindful Pause</h2>
+                    <p>Take a 5-minute breathing session to reset your core before continuing.</p>
+                </div>
+                <a href="#" class="card-action">Begin Session &rarr;</a>
+            </div>
+
+            <div class="card">
+                <div>
+                    <span class="card-tag">Archive</span>
+                    <h2>Past Entries</h2>
+                    <p>Review previous entries and track your personal journey over time.</p>
+                </div>
+                <a href="#" class="card-action">View History &rarr;</a>
+            </div>
+        </div>
+
+        <div class="quote-banner">
+            <p>"Peace comes from within. Do not seek it without."</p>
+            <span>— Daily Thought</span>
+        </div>
+
+    </main>
+
+    <footer>
+        &copy; Solace. Designed for quiet minds.
+    </footer>
+
+</body>
+</html>
